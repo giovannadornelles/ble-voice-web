@@ -640,10 +640,8 @@
       <div class="rssi-panel">
         <div class="rssi-main">
           <div>
-            <div class="rssi-distance-value">
-              <span id="distanceValue">--</span><span class="rssi-distance-unit">m</span>
-            </div>
-            <div class="rssi-zone-label" id="proximityZone">Waiting for RSSI...</div>
+            <div class="rssi-distance-value" id="proximityZone" style="font-size: 22px;">Waiting...</div>
+            <div class="rssi-zone-label" id="proximitySublabel">Relative proximity</div>
           </div>
 
           <div class="rssi-signal-box">
@@ -653,7 +651,6 @@
               <div class="signal-bar"></div>
               <div class="signal-bar"></div>
             </div>
-            <div class="rssi-dbm-text" id="rssiValue">-- dBm</div>
           </div>
         </div>
 
@@ -661,7 +658,6 @@
           <div class="proximity-fill" id="proximityFill"></div>
         </div>
       </div>
-    </div>
 
     <!-- SEND COMMAND -->
     <div class="config-row" id="commandRow">
@@ -1227,7 +1223,6 @@ function startSpeechRecognition() {
     }
 
     function updateRssiIndicator(rssiDbm, distanceM) {
-      document.getElementById('rssiValue').textContent = `${rssiDbm} dBm`;
 
       if (distanceM !== null && !Number.isNaN(distanceM)) {
         document.getElementById('distanceValue').textContent = distanceM.toFixed(2);
@@ -1283,7 +1278,6 @@ function startSpeechRecognition() {
         btn.classList.remove('active');
       }
       document.getElementById('distanceValue').textContent = '--';
-      document.getElementById('rssiValue').textContent = '-- dBm';
       document.getElementById('proximityZone').textContent = 'Waiting for RSSI...';
       document.getElementById('proximityFill').style.width = '0%';
       document.querySelectorAll('#signalBars .signal-bar').forEach(bar => {
