@@ -1260,33 +1260,31 @@ function startSpeechRecognition() {
       }
     }
 
-    function updateRssiIndicator(rssiDbm, distanceM) {
-
-      if (distanceM !== null && !Number.isNaN(distanceM)) {
-        document.getElementById('distanceValue').textContent = distanceM.toFixed(2);
-      }
-
-      // Define nível das barras e cor conforme intensidade do sinal
+function updateRssiIndicator(rssiDbm, distanceM) {
       let activeBars = 1;
       let colorClass = 'active-red';
       let fillColor = 'var(--red)';
-      let zoneText = 'Far · Weak signal';
+      let zoneText = 'Far';
+      let subText = 'Weak signal';
 
       if (rssiDbm >= -60) {
         activeBars = 4;
         colorClass = 'active-green';
         fillColor = 'var(--green)';
-        zoneText = 'Immediate · Strong signal';
+        zoneText = 'Immediate';
+        subText = 'Very close · Strong signal';
       } else if (rssiDbm >= -70) {
         activeBars = 3;
         colorClass = 'active-green';
         fillColor = 'var(--green)';
-        zoneText = 'Near · Good signal';
+        zoneText = 'Near';
+        subText = 'Close · Good signal';
       } else if (rssiDbm >= -80) {
         activeBars = 2;
         colorClass = 'active-amber';
         fillColor = 'var(--amber)';
-        zoneText = 'Medium · Moderate signal';
+        zoneText = 'Medium';
+        subText = 'Moderate distance';
       }
 
       const bars = document.querySelectorAll('#signalBars .signal-bar');
@@ -1297,11 +1295,23 @@ function startSpeechRecognition() {
         }
       });
 
-      document.getElementById('proximityZone').textContent = zoneText;
+      const zoneEl = document.getElementById('proximityZone');
+      if (zoneEl) {
+        zoneEl.textContent = zoneText;
+      }
 
-      // Barra de proximidade (escala visual de 0m a 10m: mais perto = barra mais cheia)
+      const subEl = document.getElementById('proximitySublabel');
+      if (subEl) {
+        subEl.textContent = subText;
+      }
+
+      const distEl = document.getElementById('distanceValue');
+      if (distEl && distanceM !== null && !Number.isNaN(distanceM)) {
+        distEl.textContent = distanceM.toFixed(2);
+      }
+
       const fill = document.getElementById('proximityFill');
-      if (distanceM !== null && !Number.isNaN(distanceM)) {
+      if (fill && distanceM !== null && !Number.isNaN(distanceM)) {
         const closenessPct = Math.max(8, Math.min(100, Math.round((1 - distanceM / 10) * 100)));
         fill.style.width = `${closenessPct}%`;
         fill.style.background = fillColor;
@@ -1315,9 +1325,27 @@ function startSpeechRecognition() {
         btn.textContent = 'Paused';
         btn.classList.remove('active');
       }
-      document.getElementById('distanceValue').textContent = '--';
-      document.getElementById('proximityZone').textContent = 'Waiting for RSSI...';
-      document.getElementById('proximityFill').style.width = '0%';
+
+      const distEl = document.getElementById('distanceValue');
+      if (distEl) {
+        distEl.textContent = '--';
+      }
+
+      const zoneEl = document.getElementById('proximityZone');
+      if (zoneEl) {
+        zoneEl.textContent = 'Waiting for RSSI...';
+      }
+
+      const subEl = document.getElementById('proximitySublabel');
+      if (subEl) {
+        subEl.textContent = 'Relative proximity';
+      }
+
+      const fill = document.getElementById('proximityFill');
+      if (fill) {
+        fill.style.width = '0%';
+      }
+
       document.querySelectorAll('#signalBars .signal-bar').forEach(bar => {
         bar.className = 'signal-bar';
       });
