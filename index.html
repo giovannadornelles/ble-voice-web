@@ -592,38 +592,26 @@
       </button>
     </div>
 
-    <!-- BUTTON ENABLE AUDIO -->
 <!-- TRIPSAVER OPERATIONS -->
     <div class="config-row" id="tripsaverRow">
       <div class="config-label">TRIPSAVER OPERATIONS</div>
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <button class="btn" onclick="sendTripSaverOp('RESET')" style="background: var(--surface2); border: 1px solid var(--border); color: var(--text);">
-          RESET
+          Reset
         </button>
         <button class="btn" onclick="sendTripSaverOp('LOCKOUT')" style="background: var(--surface2); border: 1px solid var(--border); color: var(--text);">
-          LOCKOUT
+          Lockout
         </button>
         <button class="btn" onclick="sendTripSaverOp('CLOSE')" style="background: var(--surface2); border: 1px solid var(--border); color: var(--text);">
-          CLOSE
+          Close
         </button>
         <button class="btn" onclick="sendTripSaverOp('SET_READY')" style="background: var(--surface2); border: 1px solid var(--border); color: var(--text);">
-          SET_READY
+          Set Ready
         </button>
         <button class="btn" onclick="sendTripSaverOp('SET_NOT_READY')" style="background: var(--surface2); border: 1px solid var(--border); color: var(--text);">
-          SET_NOT_READY
+          Set not Ready
         </button>
       </div>
-    </div>
-
-    <!-- BUTTON ENABLE AUDIO -->
-    <div class="config-row" id="audioPollingRow">
-      <button class="btn" id="btnAudioPolling" onclick="toggleAudioPolling()" style="background: var(--surface2); border: 1px solid var(--border); color: var(--text);">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; color: var(--accent);">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-        Enable Audio
-      </button>
     </div>
 
     <!-- BUTTON ENABLE WIFI -->
@@ -763,8 +751,6 @@
     let voices = [];
     let recognition = null;
     let recognitionTimer = null;
-    let audioPollingInterval = null;
-    let isAudioPollingActive = false;
     let isWifiActive = false;
     let isRssiActive = false;
 
@@ -951,17 +937,6 @@ async function sendBLECommand() {
         return;
       } else if (lowerText === "disable wifi") {
         if (isWifiActive) await toggleWifi();
-        input.value = '';
-        return;
-      }
-      
-      // Intercepts audio commands
-      else if (lowerText === "enable audio") {
-        if (!isAudioPollingActive) await toggleAudioPolling();
-        input.value = '';
-        return;
-      } else if (lowerText === "disable audio") {
-        if (isAudioPollingActive) await toggleAudioPolling();
         input.value = '';
         return;
       }
@@ -1366,7 +1341,6 @@ function updateRssiIndicator(rssiDbm, distanceM) {
       document.getElementById('bleIconWrap').classList.add('connected');
       document.getElementById('configRow').classList.add('visible');
       document.getElementById('commandRow').classList.add('visible');
-      document.getElementById('audioPollingRow').classList.add('visible');
       document.getElementById('wifiRow').classList.add('visible');
       document.getElementById('rssiRow').classList.add('visible');
       document.getElementById('tripsaverRow').classList.add('visible');
@@ -1381,7 +1355,6 @@ function updateRssiIndicator(rssiDbm, distanceM) {
       document.getElementById('bleIconWrap').classList.remove('connected');
       document.getElementById('configRow').classList.remove('visible');
       document.getElementById('commandRow').classList.remove('visible');
-      document.getElementById('audioPollingRow').classList.remove('visible');
       document.getElementById('wifiRow').classList.remove('visible');
       document.getElementById('rssiRow').classList.remove('visible');
       resetRssiIndicator();
